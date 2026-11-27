@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PehleBhi board</title>
+<link rel="stylesheet" href="lib/base.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="board.css">
+</head>
+<body>
+<header class="bar">
+  <img src="icons/48.png" alt="" width="28" height="28">
+  <h1>PehleBhi</h1>
+  <span class="spacer"></span>
+  <input type="search" id="search" placeholder="Search role, company, notes" aria-label="Search">
+  <button class="btn" id="addBtn">+ Add job</button>
+  <button class="btn" id="csvBtn" title="Download every job as a spreadsheet">Export CSV</button>
+  <button class="btn" id="planBtn">Settings</button>
+</header>
+
+<div id="welcome" class="welcome" hidden>
+  <div>
+    <b>Welcome to PehleBhi.</b> Open any job post and click the PehleBhi icon (or press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>J</kbd>) to save it.
+    Turn on alerts and PehleBhi will tell you when you open a job you already applied to, or a company you applied to before.
+  </div>
+  <button class="btn primary" id="welcomeAlerts">Turn on alerts</button>
+  <button class="icon" id="welcomeClose" aria-label="Close">✕</button>
+</div>
+
+<section class="stats" id="stats"></section>
+<div id="nudges" class="nudges"></div>
+<main class="board" id="board"></main>
+
+<dialog id="detail">
+  <form method="dialog" id="detailForm">
+    <div class="row"><h2 id="dTitleH" style="margin:0" class="grow"></h2><button class="icon" value="close" aria-label="Close">✕</button></div>
+    <div class="grid2">
+      <div><label for="dTitle">Role</label><input type="text" id="dTitle"></div>
+      <div><label for="dCompany">Company</label><input type="text" id="dCompany"></div>
+      <div><label for="dLocation">Location</label><input type="text" id="dLocation"></div>
+      <div><label for="dSalary">Salary / CTC</label><input type="text" id="dSalary"></div>
+      <div><label for="dStatus">Status</label><select id="dStatus"></select></div>
+      <div><label for="dFollow">Follow up on</label><input type="date" id="dFollow"></div>
+      <div><label for="dReferral">Referral</label><input type="text" id="dReferral"></div>
+      <div><label for="dUrl">Job link</label><input type="url" id="dUrl"></div>
+    </div>
+    <label for="dNotes">Notes</label>
+    <textarea id="dNotes" rows="3"></textarea>
+    <div class="timeline" id="dHistory"></div>
+    <details id="dJdBox"><summary>Saved job description</summary><div id="dJd" class="jd"></div></details>
+    <div class="row" style="margin-top:12px">
+      <button class="btn" type="button" id="dDelete" style="color:var(--bad)">Delete</button>
+      <a class="btn" id="dOpen" target="_blank" rel="noopener">Open job post</a>
+      <span class="spacer"></span>
+      <button class="btn primary" type="button" id="dSave">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="planDlg">
+  <div class="row"><h2 style="margin:0" class="grow">Settings</h2><button class="icon" id="planClose" aria-label="Close">✕</button></div>
+  <h2>"Already applied" alerts</h2>
+  <p class="small muted">PehleBhi needs permission to read job pages on LinkedIn, Naukri, Indeed, Internshala, Wellfound, foundit, Instahyre, Unstop, Cutshort, Glassdoor, Greenhouse, Lever and Workday. It only looks at the page address and the job's title and company. Nothing leaves your browser.</p>
+  <button class="btn" id="alertsBtn"></button>
+  <h2>Your data</h2>
+  <p class="small muted">Everything stays in this browser. PehleBhi has no server.</p>
+  <div class="row">
+    <button class="btn" id="backupBtn">Download backup</button>
+    <label class="btn" style="margin:0;color:var(--ink);font-size:13px">Restore backup<input type="file" id="restoreFile" accept="application/json" hidden></label>
+  </div>
+</dialog>
+<div class="toast" id="toast"></div>
+<script type="module" src="board.js"></script>
+</body>
+</html>

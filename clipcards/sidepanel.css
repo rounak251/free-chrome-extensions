@@ -1,0 +1,33 @@
+body { padding: 0 12px 24px; }
+header { display: flex; align-items: center; gap: 8px; padding: 12px 0 8px; }
+header b { font-size: 15px; }
+nav { display: flex; gap: 2px; border-bottom: 1px solid var(--line); margin-bottom: 12px; }
+nav button { flex: 1; font: inherit; font-weight: 600; background: none; border: 0; border-bottom: 2px solid transparent; padding: 8px 4px; color: var(--muted); cursor: pointer; }
+nav button[aria-selected=true] { color: var(--ink); border-bottom-color: var(--accent); }
+.count { display: inline-block; min-width: 18px; padding: 0 5px; border-radius: 99px; background: var(--accent); color: var(--accent-ink); font-size: 11px; }
+.count:empty { display: none; }
+.empty { text-align: center; padding: 30px 10px; }
+kbd { font: 11px ui-monospace, monospace; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 4px; background: var(--panel); }
+.vid-title { font-weight: 700; margin-bottom: 8px; }
+.add { display: grid; gap: 6px; margin-bottom: 14px; }
+.notes { list-style: none; margin: 0; padding: 0; }
+.notes li { border-top: 1px solid var(--line); padding: 8px 0; display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: start; }
+.ts { font: 600 12px ui-monospace, monospace; color: var(--accent); background: none; border: 0; padding: 1px 0; cursor: pointer; }
+.ts:hover { text-decoration: underline; }
+.note-text { white-space: pre-wrap; word-break: break-word; }
+.note-q { font-size: 12px; color: var(--muted); margin-top: 3px; }
+.note-q b { color: var(--accent); }
+.note-actions { display: flex; }
+.notes li.editing { grid-template-columns: 1fr; }
+.flash { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+.flash .q { font-size: 17px; font-weight: 700; margin: 8px 0 14px; }
+.flash .a { white-space: pre-wrap; margin: 14px 0; padding-top: 12px; border-top: 1px dashed var(--line); }
+.grades { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.grades .btn { padding: 6px 4px; display: flex; flex-direction: column; align-items: center; }
+.grades small { font-weight: 400; color: var(--muted); font-size: 11px; }
+.video { display: grid; grid-template-columns: 1fr auto; gap: 4px; padding: 8px 0; border-top: 1px solid var(--line); }
+.video a { font-weight: 600; text-decoration: none; color: var(--ink); cursor: pointer; }
+.video a:hover { color: var(--accent); }
+.hit { padding: 6px 0; border-top: 1px solid var(--line); cursor: pointer; }
+.hit:hover { background: var(--panel); }
+mark { background: color-mix(in srgb, var(--accent) 25%, transparent); color: inherit; }

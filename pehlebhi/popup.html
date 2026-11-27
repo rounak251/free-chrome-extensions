@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PehleBhi</title>
+<link rel="stylesheet" href="lib/base.css">
+<link rel="stylesheet" href="theme.css">
+<style>
+  body { width: 340px; padding: 12px 14px; }
+  header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  header b { font-size: 15px; }
+  form { display: grid; gap: 8px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .hist { background: color-mix(in srgb, var(--warn) 12%, transparent); border: 1px solid color-mix(in srgb, var(--warn) 40%, transparent); border-radius: 6px; padding: 6px 8px; font-size: 12px; }
+  .hist b { color: var(--warn); }
+  .saved { background: color-mix(in srgb, var(--accent) 10%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); border-radius: 8px; padding: 10px; margin-bottom: 10px; }
+  .saved .t { font-weight: 700; }
+  footer { display: flex; justify-content: space-between; gap: 8px; margin-top: 10px; border-top: 1px solid var(--line); padding-top: 8px; font-size: 12px; }
+  .check { display: flex; gap: 6px; align-items: center; font-size: 12px; color: var(--muted); margin: 0; }
+  .check input { width: auto; }
+</style>
+</head>
+<body>
+<header>
+  <img src="icons/32.png" alt="" width="22" height="22">
+  <b>PehleBhi</b>
+</header>
+
+<div id="savedBox" class="saved" hidden>
+  <div class="small muted" id="savedWhen"></div>
+  <div class="t" id="savedTitle"></div>
+  <div class="row" style="margin-top:8px">
+    <select id="savedStatus" aria-label="Status" style="flex:1"></select>
+    <button class="btn" id="openSaved">Details</button>
+  </div>
+</div>
+
+<form id="form" hidden>
+  <div><label for="title">Role</label><input type="text" id="title" required></div>
+  <div><label for="company">Company</label><input type="text" id="company"></div>
+  <div id="history" class="hist" hidden></div>
+  <div class="two">
+    <div><label for="location">Location</label><input type="text" id="location"></div>
+    <div><label for="salary">Salary / CTC</label><input type="text" id="salary" placeholder="e.g. 12 LPA"></div>
+  </div>
+  <div class="two">
+    <div><label for="status">Status</label><select id="status"></select></div>
+    <div><label for="followUp">Follow up in</label>
+      <select id="followUp"><option value="">No reminder</option><option value="3">3 days</option><option value="7" selected>7 days</option><option value="14">14 days</option></select></div>
+  </div>
+  <div class="two">
+    <div><label for="referral">Referred by</label><input type="text" id="referral" placeholder="Optional"></div>
+    <div><label for="notes">Notes</label><input type="text" id="notes" placeholder="Optional"></div>
+  </div>
+  <label class="check"><input type="checkbox" id="keepJd" checked> Keep a copy of the job description</label>
+  <button class="btn primary big" type="submit" id="saveBtn">Save job</button>
+  <p class="err small" id="err"></p>
+</form>
+
+<footer>
+  <button class="link" id="openBoard">Open my board</button>
+  <button class="link" id="alerts" hidden>Turn on "already applied" alerts</button>
+</footer>
+<script type="module" src="popup.js"></script>
+</body>
+</html>

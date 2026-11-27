@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Apply: Software Engineer | Acme Careers</title>
+<style>
+ body{font:15px system-ui;background:#f4f5f7;margin:0;color:#1f2937}
+ .wrap{max-width:720px;margin:0 auto;padding:28px 24px;background:#fff;min-height:100vh}
+ h1{font-size:22px;margin:0 0 4px} .sub{color:#6b7280;margin-bottom:20px}
+ .f{margin-bottom:14px} label,.q{display:block;font-weight:600;margin-bottom:4px;font-size:14px}
+ input[type=text],input[type=email],input[type=tel],input[type=number],input[type=url],input[type=password],select,textarea{width:100%;padding:8px 10px;border:1px solid #d1d5db;border-radius:6px;font:inherit;box-sizing:border-box}
+ .two{display:grid;grid-template-columns:1fr 1fr;gap:12px} .opt label{display:inline;font-weight:400;margin-right:14px}
+ button{background:#111827;color:#fff;border:0;border-radius:6px;padding:9px 18px;font:inherit;cursor:pointer}
+</style></head>
+<body><div class="wrap">
+<h1>Software Engineer I</h1><div class="sub">Acme Technologies · Bengaluru · Step <span id="stepNo">1</span> of 2</div>
+<form id="f" onsubmit="event.preventDefault(); document.body.dataset.submitted='yes'">
+ <div class="two">
+  <div class="f"><label for="fn">First Name *</label><input type="text" id="fn" name="first_name"></div>
+  <div class="f"><label for="ln">Last Name *</label><input type="text" id="ln" name="last_name"></div>
+ </div>
+ <div class="f"><label for="em">Email address</label><input type="email" id="em" name="email"></div>
+ <div class="two">
+  <div class="f"><label for="cc">Country code</label><select id="cc" name="cc"><option value="">Select</option><option value="+1">+1 (US)</option><option value="+44">+44 (UK)</option><option value="+91">+91 (India)</option></select></div>
+  <div class="f"><label for="ph">Mobile number</label><input type="tel" id="ph" name="mobile"></div>
+ </div>
+ <div class="f"><label for="li">LinkedIn Profile URL</label><input type="url" id="li" name="linkedinUrl"></div>
+ <div class="two">
+  <div class="f"><label for="cur">Current CTC (in LPA)</label><input type="number" id="cur" name="currentCtc"></div>
+  <div class="f"><label for="exp">Expected CTC (in LPA)</label><input type="text" id="exp" name="expectedCtc"></div>
+ </div>
+ <div class="f"><label for="np">Notice period</label><select id="np" name="notice"><option value="">Select</option><option>Immediate</option><option>15 days</option><option>30 days</option><option>60 days</option><option>90 days</option></select></div>
+ <div class="f"><div class="q">Are you willing to relocate to Bengaluru?</div>
+  <div class="opt"><input type="radio" name="reloc" id="r1" value="y"><label for="r1">Yes</label><input type="radio" name="reloc" id="r2" value="n"><label for="r2">No</label></div></div>
+ <div class="f"><label for="heard">How did you hear about this role?</label><input type="text" id="heard" name="q_8812"></div>
+ <div class="f"><label for="pw">Create a password for your candidate account</label><input type="password" id="pw" name="password"></div>
+ <div class="f"><label for="why">Why do you want to join Acme?</label><textarea id="why" name="q_1203" rows="3"></textarea></div>
+ <div id="step2"></div>
+ <button type="button" id="next">Next</button>
+</form></div>
+<script>
+document.getElementById('next').onclick = () => {
+  document.getElementById('stepNo').textContent = '2';
+  setTimeout(() => {
+    document.getElementById('step2').innerHTML = `
+      <div class="f"><label for="col">College / University</label><input type="text" id="col" name="college"></div>
+      <div class="two"><div class="f"><label for="gy">Year of passing</label><input type="text" id="gy" name="passYear"></div>
+      <div class="f"><label for="gpa">CGPA</label><input type="text" id="gpa" name="cgpa"></div></div>`;
+  }, 600);
+};
+</script>
+</body></html>

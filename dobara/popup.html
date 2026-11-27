@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dobara</title>
+<link rel="stylesheet" href="lib/base.css">
+<link rel="stylesheet" href="theme.css">
+<style>
+  body { width: 300px; padding: 14px; }
+  header { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+  header img { width: 24px; height: 24px; }
+  header b { font-size: 15px; }
+  #result { margin: 10px 0 4px; min-height: 2.6em; }
+  #result .num { font-size: 22px; font-weight: 800; color: var(--ok); }
+  .opt { display: flex; gap: 6px; align-items: flex-start; font-size: 12px; color: var(--muted); margin: 8px 0; }
+  .opt input { margin-top: 2px; }
+  footer { display: flex; justify-content: space-between; margin-top: 10px; border-top: 1px solid var(--line); padding-top: 8px; }
+</style>
+</head>
+<body>
+<header>
+  <img src="icons/32.png" alt="">
+  <b>Dobara</b>
+</header>
+<div id="profileRow" hidden>
+  <label for="profile">Profile</label>
+  <select id="profile"></select>
+</div>
+<p></p>
+<button id="fill" class="btn primary big">Fill this page</button>
+<div id="result" class="muted small">Fills empty fields only. Nothing is submitted; you check and send.</div>
+<label class="opt"><input type="checkbox" id="autopilot"> <span>Keep filling new steps on this tab (for multi-page forms like Easy Apply and Workday)</span></label>
+<footer class="small">
+  <button class="link" id="openOptions">Profile and saved answers</button>
+  <span class="muted">Alt+Shift+F</span>
+</footer>
+<script type="module" src="popup.js"></script>
+</body>
+</html>

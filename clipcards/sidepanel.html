@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ClipCards</title>
+<link rel="stylesheet" href="lib/base.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+<header>
+  <img src="icons/32.png" alt="" width="20" height="20">
+  <b>ClipCards</b>
+</header>
+<nav role="tablist">
+  <button role="tab" data-view="notes" aria-selected="true">Notes</button>
+  <button role="tab" data-view="revise">Revise <span id="dueCount" class="count"></span></button>
+  <button role="tab" data-view="library">Library</button>
+</nav>
+
+<section id="view-notes" class="view">
+  <div id="noVideo" class="empty" hidden>
+    <p><b>Open a YouTube video</b> to take notes on it.</p>
+    <p class="muted small">Tip: press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd> on any video to jot a note without opening this panel.</p>
+  </div>
+  <div id="hasVideo" hidden>
+    <div class="vid-title" id="vidTitle"></div>
+    <form id="addForm" class="add">
+      <textarea id="noteText" placeholder="What did you just learn?" rows="3"></textarea>
+      <input type="text" id="noteQ" placeholder="Optional: a question to revise this later">
+      <div class="row">
+        <span class="muted small" id="atLabel"></span>
+        <span class="spacer"></span>
+        <button class="btn primary" id="addBtn" type="submit">Add note</button>
+      </div>
+      <p class="err small" id="addErr"></p>
+    </form>
+    <ol id="notes" class="notes"></ol>
+  </div>
+</section>
+
+<section id="view-revise" class="view" hidden>
+  <div id="reviseEmpty" class="empty" hidden></div>
+  <div id="reviseCard" class="flash" hidden>
+    <div class="muted small" id="cardSource"></div>
+    <div class="q" id="cardQ"></div>
+    <div class="row">
+      <button class="btn" id="playClip">▶ Play the clip</button>
+      <span class="spacer"></span>
+      <button class="btn primary" id="showAns">Show answer</button>
+    </div>
+    <div id="answer" hidden>
+      <div class="a" id="cardA"></div>
+      <div class="grades">
+        <button class="btn" data-g="again">Again<small></small></button>
+        <button class="btn" data-g="hard">Hard<small></small></button>
+        <button class="btn" data-g="good">Good<small></small></button>
+        <button class="btn" data-g="easy">Easy<small></small></button>
+      </div>
+    </div>
+    <p class="muted small" id="leftCount"></p>
+  </div>
+</section>
+
+<section id="view-library" class="view" hidden>
+  <input type="search" id="search" placeholder="Search all your notes">
+  <div id="results"></div>
+  <div id="videoList"></div>
+  <h2>Export</h2>
+  <div class="row">
+    <button class="btn" id="copyMd">Copy as Markdown</button>
+    <button class="btn" id="dlMd">Download .md</button>
+    <button class="btn" id="dlAnki">Anki file (.csv)</button>
+  </div>
+  <p class="muted small" id="exportHint">Anki: File → Import, pick the .csv, note type "Basic", allow HTML.</p>
+  <p class="small" id="usage"></p>
+  <p class="muted small">Notes stay in this browser. ClipCards has no server and sends nothing anywhere.</p>
+</section>
+<div class="toast" id="toast"></div>
+<script type="module" src="sidepanel.js"></script>
+</body>
+</html>

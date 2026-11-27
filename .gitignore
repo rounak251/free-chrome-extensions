@@ -1,0 +1,6 @@
+tools/testsite/clip.webm
+dist/
+*/lib/
+.DS_Store
+node_modules/
+tools/shots/

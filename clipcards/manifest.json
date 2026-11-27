@@ -1,0 +1,54 @@
+{
+  "manifest_version": 3,
+  "name": "ClipCards: YouTube Notes That Become Flashcards",
+  "short_name": "ClipCards",
+  "version": "1.1.0",
+  "description": "Take timestamped notes on YouTube lectures, then revise them as flashcards that replay the exact clip you learned it from.",
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "sidePanel",
+    "scripting",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://m.youtube.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://m.youtube.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "action": {
+    "default_title": "ClipCards (Alt+Shift+N for a quick note)"
+  },
+  "commands": {
+    "quick-note": {
+      "suggested_key": {
+        "default": "Alt+Shift+N"
+      },
+      "description": "Quick note at the current moment"
+    }
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  }
+}

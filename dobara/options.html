@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dobara: profile and saved answers</title>
+<link rel="stylesheet" href="lib/base.css">
+<link rel="stylesheet" href="theme.css">
+<style>
+  body { background: var(--panel); }
+  main { max-width: 860px; margin: 0 auto; padding: 24px 20px 60px; }
+  .top { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+  .top img { width: 40px; height: 40px; }
+  section { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin-bottom: 16px; }
+  section > h2:first-child { margin-top: 0; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .steps div { background: var(--panel); border-radius: 8px; padding: 10px; }
+  .steps b { display: block; color: var(--accent); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px 14px; }
+  .grid .wide { grid-column: 1 / -1; }
+  h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 18px 0 8px; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .chip { border: 1px solid var(--line); background: var(--panel); border-radius: 99px; padding: 4px 12px; cursor: pointer; font: inherit; color: var(--ink); }
+  .chip.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+  .bank-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; padding: 8px 0; border-top: 1px solid var(--line); align-items: start; }
+  .bank-row textarea { min-height: 34px; }
+  #bankList:empty::after { content: "No saved answers yet. Fill a form, type an answer Dobara did not know, and click Remember on the prompt that appears."; color: var(--muted); display: block; padding: 8px 0; }
+  @media (max-width: 640px) { .steps { grid-template-columns: 1fr; } .bank-row { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <img src="icons/128.png" alt="">
+    <div>
+      <h1>Dobara</h1>
+      <div class="muted">Type an answer once. Dobara fills it on every job form after that.</div>
+    </div>
+  </div>
+
+  <section>
+    <div class="steps">
+      <div><b>1. Add your details</b>Below. Everything stays in this browser.</div>
+      <div><b>2. Open a form, press Alt+Shift+F</b>Or click the Dobara icon. Filled fields get a green outline.</div>
+      <div><b>3. Answer anything new</b>Dobara offers to remember it, and fills it next time.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Your profile</h2>
+    <div class="chips" id="chips"></div>
+    <div class="row small" id="profileTools">
+      <button class="link" id="renameProfile">Rename</button>
+      <span class="muted">·</span>
+      <button class="link" id="deleteProfile">Delete this profile</button>
+      <span class="muted" id="profileHint"></span>
+    </div>
+    <form id="profileForm" autocomplete="off"></form>
+  </section>
+
+  <section>
+    <div class="row"><h2 style="margin:0">Saved answers</h2><span class="spacer"></span><span id="bankCount" class="muted small"></span></div>
+    <p class="muted small">Questions you answered yourself. Dobara matches them by wording, so "Why do you want to join us?" also fills "Why do you want to join our team?"</p>
+    <input type="search" id="bankSearch" placeholder="Search saved answers">
+    <div id="bankList"></div>
+    <h3>Add one yourself</h3>
+    <div class="bank-row" style="border:0">
+      <input type="text" id="newQ" placeholder="Question, e.g. Are you willing to work from office?">
+      <textarea id="newA" placeholder="Your answer"></textarea>
+      <button class="btn" id="addAnswer">Add</button>
+    </div>
+    <p class="err" id="bankErr"></p>
+  </section>
+
+  <section>
+    <h2>Your data</h2>
+    <p class="muted small">Dobara has no server. Your profile and answers live in this browser only and are never sent anywhere. Back them up here, or move them to another computer.</p>
+    <div class="row">
+      <button class="btn" id="exportBtn">Download backup</button>
+      <label class="btn" style="margin:0;color:var(--ink);font-size:13px">Restore backup<input type="file" id="importFile" accept="application/json" hidden></label>
+      <span class="spacer"></span>
+      <button class="btn" id="wipe" style="color:var(--bad)">Delete everything</button>
+    </div>
+  </section>
+</main>
+<div class="toast" id="toast"></div>
+<script type="module" src="options.js"></script>
+</body>
+</html>
